@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>THE FUTURE OF TECHNOLOGY</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ CORE VARIABLES ============ */
+:root{
+  --bg-0:#02030a;
+  --bg-1:#05081a;
+  --bg-2:#0a0f2c;
+  --navy:#0b1340;
+  --electric:#00d4ff;
+  --purple:#8a2be2;
+  --violet:#b14dff;
+  --pink:#ff3df0;
+  --white:#ffffff;
+  --text:#e6ecff;
+  --muted:#9aa6c7;
+  --glass:rgba(255,255,255,0.06);
+  --border:rgba(138,43,226,0.35);
+  --glow:0 0 20px rgba(0,212,255,.5), 0 0 40px rgba(138,43,226,.3);
+  --grad:linear-gradient(135deg,#00d4ff 0%,#8a2be2 50%,#ff3df0 100%);
+  --grad-soft:linear-gradient(135deg,rgba(0,212,255,.15),rgba(138,43,226,.15));
+}
+[data-theme="light"]{
+  --bg-0:#f4f6ff;
+  --bg-1:#e8ecff;
+  --bg-2:#ffffff;
+  --navy:#eef2ff;
+  --text:#0a0f2c;
+  --muted:#4a5280;
+  --glass:rgba(10,15,44,0.05);
+  --border:rgba(138,43,226,0.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Rajdhani',sans-serif;
+  background:var(--bg-0);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+  transition:background .6s ease,color .6s ease;
+}
+h1,h2,h3,h4{font-family:'Orbitron',sans-serif;letter-spacing:1px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ============ ANIMATED BACKGROUND ============ */
+.bg-grid{
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(0,212,255,.15),transparent 50%),
+    radial-gradient(ellipse at 80% 80%,rgba(138,43,226,.18),transparent 50%),
+    radial-gradient(ellipse at 50% 50%,rgba(255,61,240,.08),transparent 60%),
+    var(--bg-0);
+}
+.bg-grid::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,.06) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 20s linear infinite;
+  mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);
+}
+@keyframes gridMove{
+  from{background-position:0 0}
+  to{background-position:60px 60px}
+}
+canvas#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+/* ============ NAVBAR ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(2,3,10,.55);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  transition:all .4s ease;
+}
+.nav.scrolled{padding:12px 6%;background:rgba(2,3,10,.85)}
+.logo{
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.25rem;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+}
+.logo-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--grad);
+  box-shadow:var(--glow);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.3);opacity:.7}
+}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+.nav-links a{
+  position:relative;font-weight:500;font-size:1rem;
+  color:var(--text);transition:color .3s;
+}
+.nav-links a::after{
+  content:"";position:absolute;bottom:-6px;left:0;width:0;height:2px;
+  background:var(--grad);transition:width .35s ease;
+}
+.nav-links a:hover{color:var(--electric)}
+.nav-links a:hover::after{width:100%}
+
+.nav-actions{display:flex;gap:12px;align-items:center}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--glass);border:1px solid var(--border);
+  color:var(--text);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s ease;font-size:1.1rem;
+}
+.icon-btn:hover{background:var(--grad);color:#fff;box-shadow:var(--glow);transform:translateY(-2px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.hamburger span{width:26px;height:2px;background:var(--text);transition:.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:120px 6% 60px;position:relative;
+}
+.hero-content{max-width:1000px;z-index:2}
+.hero-tag{
+  display:inline-block;padding:8px 22px;border-radius:50px;
+  background:var(--glass);border:1px solid var(--border);
+  font-size:.85rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--electric);margin-bottom:24px;
+  animation:fadeInDown 1s ease;
+}
+.hero h1{
+  font-size:clamp(2.2rem,6vw,5rem);font-weight:900;
+  line-height:1.1;margin-bottom:22px;
+  background:linear-gradient(135deg,#fff 0%,#00d4ff 40%,#8a2be2 70%,#ff3df0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:fadeInUp 1s ease .2s both;
+}
+.hero p{
+  font-size:clamp(1rem,2vw,1.35rem);color:var(--muted);
+  max-width:700px;margin:0 auto 40px;
+  animation:fadeInUp 1s ease .4s both;
+}
+.hero-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 1s ease .6s both}
+.btn{
+  padding:14px 34px;border-radius:50px;border:none;cursor:pointer;
+  font-family:'Orbitron',sans-serif;font-weight:600;font-size:.95rem;
+  letter-spacing:1.5px;text-transform:uppercase;
+  transition:all .35s ease;position:relative;overflow:hidden;
+}
+.btn-primary{
+  background:var(--grad);color:#fff;
+  box-shadow:0 0 25px rgba(0,212,255,.4),0 0 50px rgba(138,43,226,.3);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(0,212,255,.7),0 0 80px rgba(138,43,226,.5)}
+.btn-outline{
+  background:transparent;color:var(--text);
+  border:2px solid var(--electric);
+}
+.btn-outline:hover{background:var(--electric);color:#000;box-shadow:0 0 30px rgba(0,212,255,.6)}
+
+.hero-stats{
+  display:flex;justify-content:center;gap:60px;margin-top:70px;flex-wrap:wrap;
+  animation:fadeInUp 1s ease .8s both;
+}
+.stat h3{
+  font-size:2.4rem;background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat p{color:var(--muted);font-size:.9rem;letter-spacing:2px;text-transform:uppercase}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ SECTIONS ============ */
+section{padding:100px 6%;position:relative}
+.section-head{text-align:center;margin-bottom:60px}
+.section-head .tag{
+  color:var(--electric);letter-spacing:4px;font-size:.85rem;
+  text-transform:uppercase;margin-bottom:12px;display:block;
+}
+.section-head h2{
+  font-size:clamp(1.8rem,4vw,3rem);
+  background:linear-gradient(135deg,#fff,#00d4ff 50%,#8a2be2);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:14px;
+}
+.section-head p{color:var(--muted);max-width:650px;margin:0 auto}
+
+/* ============ SEARCH & FILTER ============ */
+.controls{
+  max-width:1100px;margin:0 auto 50px;
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;
+}
+.search-box{
+  flex:1;min-width:260px;max-width:500px;position:relative;
+}
+.search-box input{
+  width:100%;padding:14px 20px 14px 50px;border-radius:50px;
+  background:var(--glass);border:1px solid var(--border);
+  color:var(--text);font-size:1rem;font-family:inherit;
+  transition:all .3s;
+}
+.search-box input:focus{outline:none;border-color:var(--electric);box-shadow:0 0 20px rgba(0,212,255,.3)}
+.search-box::before{
+  content:"🔍";position:absolute;left:18px;top:50%;transform:translateY(-50%);
+}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.filter-btn{
+  padding:10px 20px;border-radius:50px;border:1px solid var(--border);
+  background:var(--glass);color:var(--text);cursor:pointer;
+  font-family:inherit;font-size:.9rem;transition:all .3s;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:var(--grad);border-color:transparent;color:#fff;
+  box-shadow:0 0 20px rgba(138,43,226,.4);
+}
+
+/* ============ CATEGORY CARDS ============ */
+.categories{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:28px;max-width:1400px;margin:0 auto;
+}
+.cat-card{
+  position:relative;padding:36px 28px;border-radius:20px;
+  background:var(--glass);border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+  overflow:hidden;cursor:pointer;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;
+}
+.cat-card::before{
+  content:"";position:absolute;inset:0;
+  background:var(--grad-soft);opacity:0;transition:opacity .4s;
+}
+.cat-card::after{
+  content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(0,212,255,.3) 60deg,transparent 120deg);
+  opacity:0;transition:opacity .5s;animation:rotate 6s linear infinite;
+}
+.cat-card:hover{transform:translateY(-10px);box-shadow:0 20px 60px rgba(0,212,255,.25)}
+.cat-card:hover::before{opacity:1}
+.cat-card:hover::after{opacity:.4}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.cat-card > *{position:relative;z-index:2}
+.cat-icon{
+  width:70px;height:70px;border-radius:18px;
+  background:var(--grad);display:flex;align-items:center;justify-content:center;
+  font-size:2rem;margin-bottom:22px;
+  box-shadow:0 10px 30px rgba(138,43,226,.4);
+  transition:transform .4s;
+}
+.cat-card:hover .cat-icon{transform:scale(1.1) rotate(-5deg)}
+.cat-card h3{font-size:1.35rem;margin-bottom:10px;color:#fff}
+[data-theme="light"] .cat-card h3{color:#0a0f2c}
+.cat-card p{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+.cat-link{
+  color:var(--electric);font-weight:600;letter-spacing:1px;
+  display:inline-flex;align-items:center;gap:8px;transition:gap .3s;
+}
+.cat-card:hover .cat-link{gap:14px}
+
+/* ============ NEWS ============ */
+.news-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:28px;max-width:1400px;margin:0 auto;
+}
+.news-card{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;
+  transition:all .4s ease;cursor:pointer;
+}
+.news-card:hover{transform:translateY(-8px);border-color:var(--electric);box-shadow:0 15px 50px rgba(0,212,255,.2)}
+.news-img{
+  height:200px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;overflow:hidden;
+}
+.news-img::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.5));
+}
+.news-body{padding:24px}
+.news-date{color:var(--electric);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.news-body h3{font-size:1.2rem;margin-bottom:10px;font-family:'Rajdhani',sans-serif;font-weight:700}
+.news-body p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.read-more{
+  color:var(--electric);font-weight:600;font-size:.9rem;
+  letter-spacing:1px;text-transform:uppercase;
+}
+
+/* ============ PREDICTIONS ============ */
+.predictions{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;
+}
+.pred-card{
+  padding:30px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(138,43,226,.08));
+  border:1px solid var(--border);text-align:center;
+  transition:all .4s;position:relative;overflow:hidden;
+}
+.pred-card:hover{transform:translateY(-6px) scale(1.02);border-color:var(--electric)}
+.pred-year{
+  font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:10px;
+}
+.pred-card h4{font-size:1.1rem;margin-bottom:12px}
+.pred-card p{color:var(--muted);font-size:.92rem}
+
+/* ============ ABOUT ============ */
+.about-wrap{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.about-visual{
+  aspect-ratio:1;border-radius:30px;
+  background:var(--grad);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 30px 80px rgba(138,43,226,.35);
+}
+.about-visual::before{
+  content:"";position:absolute;inset:20px;border-radius:24px;
+  background:var(--bg-1);
+  display:flex;align-items:center;justify-content:center;
+}
+.about-visual::after{
+  content:"🌐";position:relative;font-size:8rem;
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.about-text h2{font-size:2.4rem;margin-bottom:20px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.about-text p{color:var(--muted);margin-bottom:18px;font-size:1.05rem}
+.about-features{list-style:none;margin-top:24px}
+.about-features li{
+  padding:12px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:14px;
+}
+.about-features li::before{
+  content:"✦";color:var(--electric);font-size:1.2rem;
+}
+
+/* ============ NEWSLETTER ============ */
+.newsletter{
+  max-width:800px;margin:0 auto;padding:60px 40px;
+  background:var(--grad-soft);border:1px solid var(--border);
+  border-radius:30px;text-align:center;backdrop-filter:blur(10px);
+}
+.newsletter h2{font-size:2rem;margin-bottom:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.newsletter p{color:var(--muted);margin-bottom:28px}
+.news-form{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.news-form input{
+  flex:1;min-width:240px;padding:14px 22px;border-radius:50px;
+  background:var(--bg-1);border:1px solid var(--border);color:var(--text);
+  font-family:inherit;font-size:1rem;
+}
+.news-form input:focus{outline:none;border-color:var(--electric)}
+
+/* ============ CONTACT ============ */
+.contact-wrap{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1.3fr;gap:50px;
+}
+.contact-info{
+  padding:40px;border-radius:24px;
+  background:var(--glass);border:1px solid var(--border);
+}
+.contact-info h3{font-size:1.5rem;margin-bottom:20px}
+.contact-info p{color:var(--muted);margin-bottom:24px}
+.info-item{display:flex;gap:14px;margin-bottom:18px;align-items:center}
+.info-item span:first-child{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--grad);display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+}
+.contact-form{
+  padding:40px;border-radius:24px;
+  background:var(--glass);border:1px solid var(--border);
+}
+.form-group{margin-bottom:20px;position:relative}
+.form-group input,.form-group textarea{
+  width:100%;padding:14px 18px;border-radius:12px;
+  background:var(--bg-1);border:1px solid var(--border);
+  color:var(--text);font-family:inherit;font-size:1rem;
+  transition:all .3s;
+}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-group input:focus,.form-group textarea:focus{
+  outline:none;border-color:var(--electric);box-shadow:0 0 15px rgba(0,212,255,.25);
+}
+.form-group label{
+  position:absolute;top:14px;left:18px;color:var(--muted);
+  pointer-events:none;transition:all .3s;background:transparent;padding:0 6px;
+}
+.form-group input:focus+label,.form-group input:not(:placeholder-shown)+label,
+.form-group textarea:focus+label,.form-group textarea:not(:placeholder-shown)+label{
+  top:-8px;left:14px;font-size:.75rem;color:var(--electric);background:var(--bg-1);
+}
+.form-msg{
+  padding:12px;border-radius:10px;margin-top:14px;
+  display:none;font-size:.9rem;
+}
+.form-msg.success{display:block;background:rgba(0,212,255,.15);color:var(--electric);border:1px solid var(--electric)}
+.form-msg.error{display:block;background:rgba(255,61,61,.15);color:#ff6b6b;border:1px solid #ff6b6b}
+
+/* ============ FOOTER ============ */
+footer{
+  padding:60px 6% 30px;
+  background:linear-gradient(180deg,transparent,var(--bg-1));
+  border-top:1px solid var(--border);
+}
+.foot-grid{
+  max-width:1400px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+}
+.foot-col h4{font-size:1.1rem;margin-bottom:20px;color:var(--electric)}
+.foot-col p,.foot-col a{color:var(--muted);font-size:.95rem;display:block;margin-bottom:10px;transition:color .3s}
+.foot-col a:hover{color:var(--electric)}
+.foot-logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.4rem;margin-bottom:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.socials{display:flex;gap:12px;margin-top:18px}
+.socials a{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--glass);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;margin:0;
+}
+.socials a:hover{background:var(--grad);border-color:transparent;transform:translateY(-3px);box-shadow:var(--glow)}
+.copy{
+  max-width:1400px;margin:40px auto 0;padding-top:24px;
+  border-top:1px solid var(--border);text-align:center;
+  color:var(--muted);font-size:.9rem;
+}
+
+/* ============ BACK TO TOP ============ */
+.to-top{
+  position:fixed;bottom:30px;right:30px;
+  width:50px;height:50px;border-radius:50%;
+  background:var(--grad);color:#fff;border:none;cursor:pointer;
+  font-size:1.3rem;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateY(20px);
+  transition:all .4s;z-index:90;box-shadow:var(--glow);
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{transform:translateY(-5px) scale(1.1)}
+
+/* ============ REVEAL ANIMATION ============ */
+.reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:960px){
+  .about-wrap,.contact-wrap{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .hamburger{display:flex}
+  .nav-links{
+    position:fixed;top:70px;left:0;right:0;
+    flex-direction:column;padding:30px;gap:20px;
+    background:rgba(2,3,10,.95);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    transform:translateY(-150%);transition:transform .4s ease;
+  }
+  .nav-links.open{transform:translateY(0)}
+  .hero-stats{gap:30px}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:70px 5%}
+}
+@media (max-width:480px){
+  .hero-btns{flex-direction:column;width:100%}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-grid"></div>
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="logo" onclick="scrollToId('home')">
+    <span class="logo-dot"></span>
+    FUTURE.TECH
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" onclick="closeMenu()">Home</a></li>
+    <li><a href="#categories" onclick="closeMenu()">Technology</a></li>
+    <li><a href="#news" onclick="closeMenu()">News</a></li>
+    <li><a href="#predictions" onclick="closeMenu()">2050</a></li>
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeBtn" title="Toggle theme">🌙</button>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">⚡ Next Generation Innovation</span>
+    <h1>WELCOME TO THE FUTURE OF TECHNOLOGY</h1>
+    <p>Discover Tomorrow's Innovations Today. Dive into a world where artificial intelligence, robotics, space exploration, and quantum computing reshape the boundaries of human possibility.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="scrollToId('categories')">Explore Technology</button>
+      <button class="btn btn-outline" onclick="scrollToId('about')">Learn More</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3 data-count="120">0</h3><p>Emerging Tech</p></div>
+      <div class="stat"><h3 data-count="85">0</h3><p>AI Breakthroughs</p></div>
+      <div class="stat"><h3 data-count="40">0</h3><p>Space Missions</p></div>
+      <div class="stat"><h3 data-count="2050">0</h3><p>Vision Year</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-head reveal">
+    <span class="tag">Explore Domains</span>
+    <h2>Technology Categories</h2>
+    <p>Immerse yourself in the pillars that are building tomorrow's world.</p>
+  </div>
+
+  <div class="controls reveal">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search technology topics..."/>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ai">AI</button>
+      <button class="filter-btn" data-filter="robotics">Robotics</button>
+      <button class="filter-btn" data-filter="space">Space</button>
+      <button class="filter-btn" data-filter="vr">VR/AR</button>
+      <button class="filter-btn" data-filter="mobile">Mobile</button>
+      <button class="filter-btn" data-filter="auto">Auto</button>
+      <button class="filter-btn" data-filter="home">Smart Home</button>
+      <button class="filter-btn" data-filter="medical">Medical</button>
+    </div>
+  </div>
+
+  <div class="categories" id="catGrid"></div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section-head reveal">
+    <span class="tag">Latest Updates</span>
+    <h2>Technology News</h2>
+    <p>Stay ahead with breaking stories from the frontier of innovation.</p>
+  </div>
+  <div class="news-grid" id="newsGrid"></div>
+</section>
+
+<!-- PREDICTIONS -->
+<section id="predictions">
+  <div class="section-head reveal">
+    <span class="tag">Vision 2050</span>
+    <h2>What Will the World Look Like in 2050?</h2>
+    <p>A glimpse into the reality our children will inherit.</p>
+  </div>
+  <div class="predictions">
+    <div class="pred-card reveal"><div class="pred-year">2050</div><h4>🤖 AI Companions</h4><p>Personal AI assistants will understand emotions, predict needs, and co-create with humans in real time.</p></div>
+    <div class="pred-card reveal"><div class="pred-year">2050</div><h4>🚁 Flying Cars</h4><p>Autonomous aerial vehicles will dominate urban skies, eliminating traffic and reshaping city planning.</p></div>
+    <div class="pred-card reveal"><div class="pred-year">2050</div><h4>🏙️ Smart Cities</h4><p>Self-healing infrastructure, zero-emission energy grids, and hyper-connected citizen services.</p></div>
+    <div class="pred-card reveal"><div class="pred-year">2050</div><h4>🚀 Space Travel</h4><p>Regular civilian flights to Mars colonies and orbital hotels will redefine tourism and exploration.</p></div>
+    <div class="pred-card reveal"><div class="pred-year">2050</div><h4>🧬 Bio-Tech</h4><p>Gene editing and nanomedicine will extend healthy human lifespan past 120 years.</p></div>
+    <div class="pred-card reveal"><div class="pred-year">2050</div><h4>🌐 Quantum Web</h4><p>Quantum internet will enable unhackable communication and instant global computation.</p></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-visual reveal"></div>
+    <div class="about-text reveal">
+      <h2>About Us</h2>
+      <p>We are a passionate community of futurists, engineers, and storytellers dedicated to decoding the technologies shaping our tomorrow. From neural interfaces to interplanetary travel, we explore, analyze, and share what's next.</p>
+      <p>Our mission is simple: make the future understandable, accessible, and inspiring for everyone.</p>
+      <ul class="about-features">
+        <li>Curated insights from leading research labs</li>
+        <li>Deep dives into emerging innovations</li>
+        <li>Community of 500K+ tech enthusiasts</li>
+        <li>Unbiased, forward-looking analysis</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section>
+  <div class="newsletter reveal">
+    <h2>Join the Future</h2>
+    <p>Get weekly updates on breakthroughs, predictions, and tech stories delivered to your inbox.</p>
+    <form class="news-form" id="newsForm">
+      <input type="email" placeholder="Enter your email" required/>
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+    <div class="form-msg" id="newsMsg"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-head reveal">
+    <span class="tag">Get In Touch</span>
+    <h2>Contact Us</h2>
+    <p>Have a question, idea, or story? We'd love to hear from you.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <h3>Let's Connect</h3>
+      <p>Our team responds within 24 hours. Reach out anytime.</p>
+      <div class="info-item"><span>📍</span><span>Future Tower, Neo City, Earth</span></div>
+      <div class="info-item"><span>📧</span><span>hello@futuretech.io</span></div>
+      <div class="info-item"><span>📞</span><span>+1 (555) 2050-TECH</span></div>
+      <div class="info-item"><span>⏰</span><span>24/7 — Always Online</span></div>
+    </div>
+    <form class="contact-form reveal" id="contactForm">
+      <div class="form-group">
+        <input type="text" id="cName" placeholder=" " required/>
+        <label for="cName">Your Name</label>
+      </div>
+      <div class="form-group">
+        <input type="email" id="cEmail" placeholder=" " required/>
+        <label for="cEmail">Your Email</label>
+      </div>
+      <div class="form-group">
+        <input type="text" id="cSubject" placeholder=" " required/>
+        <label for="cSubject">Subject</label>
+      </div>
+      <div class="form-group">
+        <textarea id="cMsg" placeholder=" " required></textarea>
+        <label for="cMsg">Your Message</label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Send Message</button>
+      <div class="form-msg" id="contactMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="foot-logo">FUTURE.TECH</div>
+      <p>Exploring tomorrow's innovations today. Your trusted guide to the technologies reshaping humanity.</p>
+      <div class="socials">
+        <a href="#" title="Twitter">𝕏</a>
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">◎</a>
+        <a href="#" title="YouTube">▶</a>
+        <a href="#" title="LinkedIn">in</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Navigate</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#categories">Technology</a>
+      <a href="#news">Latest News</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+    <div class="foot-col">
+      <h4>Categories</h4>
+      <a href="#categories">Artificial Intelligence</a>
+      <a href="#categories">Robotics</a>
+      <a href="#categories">Space Tech</a>
+      <a href="#categories">VR & AR</a>
+      <a href="#categories">Medical Tech</a>
+    </div>
+    <div class="foot-col">
+      <h4>Resources</h4>
+      <a href="#predictions">2050 Predictions</a>
+      <a href="#news">Newsletter</a>
+      <a href="#contact">Support</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+  <div class="copy">© 2026 THE FUTURE OF TECHNOLOGY. All rights reserved. Built for tomorrow.</div>
+</footer>
+
+<button class="to-top" id="toTop" title="Back to top">↑</button>
+
+<script>
+/* ============ DATA ============ */
+const categories = [
+  {icon:"🧠",title:"Artificial Intelligence",cat:"ai",desc:"Neural networks, LLMs, and machine intelligence reshaping every industry."},
+  {icon:"🤖",title:"Robotics & Automation",cat:"robotics",desc:"Humanoid robots, industrial automation, and the age of intelligent machines."},
+  {icon:"🚀",title:"Space Technology",cat:"space",desc:"Mars colonization, reusable rockets, and the new era of deep-space exploration."},
+  {icon:"🥽",title:"VR & Augmented Reality",cat:"vr",desc:"Immersive worlds, spatial computing, and the blending of physical and digital."},
+  {icon:"📱",title:"Future Smartphones",cat:"mobile",desc:"Holographic displays, brain interfaces, and devices that think with you."},
+  {icon:"🚗",title:"Self-Driving Cars",cat:"auto",desc:"Autonomous fleets, zero accidents, and the end of traditional driving."},
+  {icon:"🏠",title:"Smart Homes",cat:"home",desc:"Ambient intelligence, predictive environments, and fully automated living."},
+  {icon:"🧬",title:"Medical Technology",cat:"medical",desc:"Gene therapy, nanobots, and personalized medicine extending human life."}
+];
+
+const news = [
+  {icon:"🧠",date:"Dec 09, 2026",title:"GPT-7 Achieves Human-Level Reasoning",desc:"OpenAI's latest model demonstrates PhD-level problem solving across every scientific domain.",tag:"ai"},
+  {icon:"🚀",date:"Dec 07, 2026",title:"SpaceX Lands First Humans on Mars",desc:"Historic mission marks the beginning of permanent multi-planetary civilization.",tag:"space"},
+  {icon:"🤖",date:"Dec 05, 2026",title:"Boston Atlas: Humanoid Robot Joins Workforce",desc:"Next-gen humanoid begins working alongside humans in factories and homes.",tag:"robotics"},
+  {icon:"🥽",date:"Dec 03, 2026",title:"Apple Vision Pro 3 Redefines Spatial Computing",desc:"Ultra-light AR glasses merge digital objects seamlessly with the real world.",tag:"vr"},
+  {icon:"🧬",date:"Dec 01, 2026",title:"CRISPR 3.0 Cures Genetic Blindness",desc:"Clinical trials show 98% success in restoring vision for inherited conditions.",tag:"medical"},
+  {icon:"🚗",date:"Nov 28, 2026",title:"Tesla Robotaxi Fleet Expands to 50 Cities",desc:"Fully autonomous rides now available across North America, Europe, and Asia.",tag:"auto"}
+];
+
+/* ============ RENDER CATEGORIES ============ */
+const catGrid = document.getElementById('catGrid');
+function renderCats(list){
+  catGrid.innerHTML = list.map(c=>`
+    <div class="cat-card reveal visible" data-cat="${c.cat}" data-title="${c.title.toLowerCase()}">
+      <div class="cat-icon">${c.icon}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      <span class="cat-link">Explore →</span>
+    </div>`).join('');
+  if(list.length===0){
+    catGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px">No technologies match your search.</p>`;
+  }
+}
+renderCats(categories);
+
+/* ============ RENDER NEWS ============ */
+const newsGrid = document.getElementById('newsGrid');
+newsGrid.innerHTML = news.map(n=>`
+  <article class="news-card reveal">
+    <div class="news-img">${n.icon}</div>
+    <div class="news-body">
+      <div class="news-date">${n.date}</div>
+      <h3>${n.title}</h3>
+      <p>${n.desc}</p>
+      <span class="read-more">Read More →</span>
+    </div>
+  </article>`).join('');
+
+/* ============ FILTERS & SEARCH ============ */
+let activeFilter = 'all';
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+document.getElementById('searchInput').addEventListener('input',applyFilters);
+function applyFilters(){
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  let list = categories;
+  if(activeFilter!=='all') list = list.filter(c=>c.cat===activeFilter);
+  if(q) list = list.filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q));
+  renderCats(list);
+}
+
+/* ============ THEME TOGGLE ============ */
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{
+  const html = document.documentElement;
+  const cur = html.getAttribute('data-theme');
+  const next = cur==='dark'?'light':'dark';
+  html.setAttribute('data-theme',next);
+  themeBtn.textContent = next==='dark'?'🌙':'☀️';
+});
+
+/* ============ NAVBAR SCROLL ============ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>50);
+  document.getElementById('toTop').classList.toggle('show',window.scrollY>400);
+});
+
+/* ============ HAMBURGER ============ */
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>{
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('open');
+});
+function closeMenu(){
+  hamburger.classList.remove('active');
+  navLinks.classList.remove('open');
+}
+
+/* ============ SMOOTH SCROLL ============ */
+function scrollToId(id){
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ============ BACK TO TOP ============ */
+document.getElementById('toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ============ REVEAL ON SCROLL ============ */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ COUNTER ANIMATION ============ */
+const counters = document.querySelectorAll('[data-count]');
+const counterIO = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el = e.target;
+      const target = +el.dataset.count;
+      let cur = 0;
+      const step = Math.max(1,Math.ceil(target/60));
+      const tick = ()=>{
+        cur += step;
+        if(cur>=target){el.textContent = target + (target===2050?'':'+');return}
+        el.textContent = cur;
+        requestAnimationFrame(tick);
+      };
+      tick();
+      counterIO.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=>counterIO.observe(c));
+
+/* ============ FORMS ============ */
+document.getElementById('newsForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const msg = document.getElementById('newsMsg');
+  msg.className = 'form-msg success';
+  msg.textContent = '✓ Welcome to the future! Check your inbox.';
+  e.target.reset();
+  setTimeout(()=>msg.className='form-msg',5000);
+});
+
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const msg = document.getElementById('contactMsg');
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const subject = document.getElementById('cSubject').value.trim();
+  const body = document.getElementById('cMsg').value.trim();
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!name||!email||!subject||!body){
+    msg.className='form-msg error';msg.textContent='⚠ Please fill in all fields.';return;
+  }
+  if(!emailRx.test(email)){
+    msg.className='form-msg error';msg.textContent='⚠ Please enter a valid email.';return;
+  }
+  msg.className='form-msg success';
+  msg.textContent='✓ Message sent! We\'ll reply within 24 hours.';
+  e.target.reset();
+  setTimeout(()=>msg.className='form-msg',6000);
+});
+
+/* ============ PARTICLE BACKGROUND ============ */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();
+window.addEventListener('resize',resize);
+class P{
+  constructor(){
+    this.x=Math.random()*canvas.width;
+    this.y=Math.random()*canvas.height;
+    this.vx=(Math.random()-.5)*.4;
+    this.vy=(Math.random()-.5)*.4;
+    this.r=Math.random()*1.8+.4;
+    this.c=Math.random()>.5?'0,212,255':'138,43,226';
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;
+    if(this.x<0||this.x>canvas.width)this.vx*=-1;
+    if(this.y<0||this.y>canvas.height)this.vy*=-1;
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${this.c},.7)`;
+    ctx.fill();
+  }
+}
+for(let i=0;i<80;i++)particles.push(new P());
+function connect(){
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<130){
+        ctx.strokeStyle=`rgba(0,212,255,${.25*(1-d/130)})`;
+        ctx.lineWidth=.6;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{p.update();p.draw()});
+  connect();
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* ============ CARD CLICK ============ */
+document.addEventListener('click',e=>{
+  const card = e.target.closest('.cat-card');
+  if(card){
+    const title = card.querySelector('h3').textContent;
+    alert(`🚀 Opening: ${title}\n\nIn a full app, this would navigate to a detailed page about ${title}.`);
+  }
+  const ncard = e.target.closest('.news-card');
+  if(ncard){
+    const title = ncard.querySelector('h3').textContent;
+    alert(`📰 Reading: ${title}\n\nThis would open the full article in a real deployment.`);
+  }
+});
+</script>
+</body>
+</html>
